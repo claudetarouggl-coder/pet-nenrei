@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>犬・猫の年齢を人間に換算｜早見表と計算ツール</title>
+<meta name="description" content="犬・猫の年齢を人間の年齢に換算する計算ツールと早見表。犬は小型・中型犬と大型犬でシニア期の進み方が異なります。1歳=15歳という通説だけでなく、研究による対数式との違いも紹介しています。">
+<link rel="canonical" href="https://claudetarouggl-coder.github.io/pet-nenrei/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"犬・猫の年齢換算","url":"https://claudetarouggl-coder.github.io/pet-nenrei/"}</script>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#3a2e20;background:#fff8ef;line-height:1.7}
+main{max-width:860px;margin:0 auto;padding:1rem}
+header.site{background:linear-gradient(135deg,#c9702e,#e6a157);padding:1.2rem 1rem .9rem;text-align:center}
+header.site a{color:#fff;text-decoration:none;font-weight:bold;font-size:1.05rem}
+h1{font-size:1.35rem;margin:.8rem 0 .3rem}
+h2{font-size:1.1rem;margin:1.6rem 0 .5rem;border-left:4px solid #c9702e;padding-left:.5rem}
+h3{font-size:.98rem;margin:1rem 0 .3rem}
+nav.bc{font-size:.8rem;color:#8a7a63;margin:.5rem 0}
+nav.bc a{color:#c9702e}
+.cards,.feature,.faq,.note,.calc{background:#fff;border:1px solid #ecdfc9;border-radius:10px;padding:1rem;margin:.8rem 0}
+.tbl{overflow-x:auto;background:#fff;border:1px solid #ecdfc9;border-radius:10px;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;white-space:nowrap}
+th,td{padding:.4rem .6rem;text-align:center;border-bottom:1px solid #f4ecdd}
+th{background:#f7eee0;font-weight:600}
+.faq dt{font-weight:600;margin-top:.6rem}.faq dd{margin-left:0;color:#5c5240}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.links a{background:#fff;border:1px solid #ecdfc9;border-radius:999px;padding:.3rem .8rem;font-size:.85rem;text-decoration:none;color:#c9702e}
+a{color:#c9702e}
+.goods li{margin:.35rem 0 .35rem 1.2em}
+footer{margin:2rem 0 1rem;color:#8a7a63;font-size:.75rem;text-align:center;line-height:1.9}
+.note{font-size:.88rem;color:#5c5240}
+.tabs{display:flex;gap:.5rem;margin-bottom:.8rem}
+.tab{flex:1;padding:.6rem;border:1px solid #ecdfc9;border-radius:8px;background:#fdf4e8;font-size:1rem;cursor:pointer}
+.tab.active{background:#c9702e;color:#fff;border-color:#c9702e;font-weight:bold}
+.calc-row{display:flex;align-items:center;gap:.6rem;margin:.6rem 0}
+.calc-row label{width:4.5em;font-size:.9rem;color:#5c5240}
+.calc-row select,.calc-row input{font-size:1rem;padding:.4rem;border:1px solid #ecdfc9;border-radius:6px;flex:1}
+.result{text-align:center;font-size:1.3rem;margin-top:.8rem;padding:.8rem;background:#fdf4e8;border-radius:8px}
+.result strong{color:#c9702e;font-size:1.6rem}</style>
+</head>
+<body>
+<header class="site"><a href="./">犬・猫の年齢換算</a></header>
+<main>
+
+<h1>犬・猫の年齢を人間に換算</h1>
+
+<section class="feature"><p>犬・猫の年齢を人間の年齢に換算する計算ツールです。犬は小型・中型犬と大型犬でシニア期の進み方が異なるとされているため、サイズを選んで計算できます。数値は各種ペット保険会社・獣医師監修記事で紹介されている一般的な換算の一例で、個体差・品種差が大きい目安です。</p></section>
+
+<div class="calc">
+<div class="tabs">
+<button type="button" class="tab active" data-species="dog">犬</button>
+<button type="button" class="tab" data-species="cat">猫</button>
+</div>
+<div class="calc-row" id="sizeRow">
+<label for="sizeSel">サイズ</label>
+<select id="sizeSel">
+<option value="small">小型犬（〜10kg程度）</option>
+<option value="medium">中型犬（10〜25kg程度）</option>
+<option value="large">大型犬（25kg〜）</option>
+</select>
+</div>
+<div class="calc-row">
+<label for="ageInput">年齢</label>
+<input type="number" id="ageInput" step="0.5" min="0" max="25" value="3">
+<span>歳</span>
+</div>
+<div class="result" id="calcResult">—</div>
+</div>
+<h2>年齢早見表（1〜20歳）</h2>
+<div class="tbl"><table><thead><tr><th>年齢</th><th>小型・中型犬</th><th>大型犬</th><th>猫</th></tr></thead><tbody><tr><td>1歳</td><td>15歳</td><td>15歳</td><td>15歳</td></tr>
+<tr><td>2歳</td><td>24歳</td><td>19歳</td><td>24歳</td></tr>
+<tr><td>3歳</td><td>28歳</td><td>26歳</td><td>28歳</td></tr>
+<tr><td>4歳</td><td>32歳</td><td>33歳</td><td>32歳</td></tr>
+<tr><td>5歳</td><td>36歳</td><td>40歳</td><td>36歳</td></tr>
+<tr><td>6歳</td><td>40歳</td><td>47歳</td><td>40歳</td></tr>
+<tr><td>7歳</td><td>44歳</td><td>54歳</td><td>44歳</td></tr>
+<tr><td>8歳</td><td>48歳</td><td>61歳</td><td>48歳</td></tr>
+<tr><td>9歳</td><td>52歳</td><td>68歳</td><td>52歳</td></tr>
+<tr><td>10歳</td><td>56歳</td><td>75歳</td><td>56歳</td></tr>
+<tr><td>11歳</td><td>60歳</td><td>82歳</td><td>60歳</td></tr>
+<tr><td>12歳</td><td>64歳</td><td>89歳</td><td>64歳</td></tr>
+<tr><td>13歳</td><td>68歳</td><td>96歳</td><td>68歳</td></tr>
+<tr><td>14歳</td><td>72歳</td><td>103歳</td><td>72歳</td></tr>
+<tr><td>15歳</td><td>76歳</td><td>110歳</td><td>76歳</td></tr>
+<tr><td>16歳</td><td>80歳</td><td>117歳</td><td>80歳</td></tr>
+<tr><td>17歳</td><td>84歳</td><td>124歳</td><td>84歳</td></tr>
+<tr><td>18歳</td><td>88歳</td><td>131歳</td><td>88歳</td></tr>
+<tr><td>19歳</td><td>92歳</td><td>138歳</td><td>92歳</td></tr>
+<tr><td>20歳</td><td>96歳</td><td>145歳</td><td>96歳</td></tr></tbody></table></div>
+<p class="note">犬種ごとの詳しい早見表・平均寿命・シニア期の目安は、<a href="dog-small/">小型犬</a>・<a href="dog-medium/">中型犬</a>・<a href="dog-large/">大型犬</a>・<a href="cat/">猫</a>の各ページでご覧いただけます。</p>
+<section class="faq"><h2>よくある質問</h2><dl>
+<dt>この換算はどれくらい正確？</dt><dd>各種ペット保険会社・獣医師監修記事で広く紹介されている一般的な目安の一つで、正式な統一基準ではありません。品種・個体差により実際とは異なる場合があります。</dd>
+<dt>1歳未満（子犬・子猫）の換算は？</dt><dd>成長段階により変化が大きいため、本ツールでは0歳（誕生時）〜1歳の間を単純に直線で補間した概算値を表示しています。詳しい月齢ごとの目安は、かかりつけの動物病院にご確認ください。</dd>
+<dt>もっと違う換算式もあるの？</dt><dd>犬については、DNAのメチル化パターンをもとにした研究による対数式もあります。詳しくは<a href="guide/kenkyu/">犬の1歳は人間の31歳？研究による新しい換算式</a>で紹介しています。</dd>
+</dl></section>
+<h2>あわせて読む</h2><div class="links">
+<a href="./">トップ（計算ツール）</a>
+<a href="dog-small/">小型犬の年齢早見表</a>
+<a href="dog-medium/">中型犬の年齢早見表</a>
+<a href="dog-large/">大型犬の年齢早見表</a>
+<a href="cat/">猫の年齢早見表</a>
+<a href="guide/senior/">シニア期はいつから？</a>
+<a href="guide/kenkyu/">犬の1歳は人間の31歳？研究による新しい換算式</a></div>
+<footer>
+換算は目安です。個体差・品種差があります。健康については動物病院にご相談ください。
+</footer>
+</main>
+<script>
+(function(){
+  var ANCHORS = {"cat":{"points":[[0,0],[1,15],[2,24]],"perYear":4},"small":{"points":[[0,0],[1,15],[2,24]],"perYear":4},"medium":{"points":[[0,0],[1,15],[2,24]],"perYear":4},"large":{"points":[[0,0],[1,15],[2,19]],"perYear":7}};
+  function conv(age, key){
+    var a = ANCHORS[key], pts = a.points, per = a.perYear;
+    for (var i=0;i<pts.length-1;i++){
+      var x0=pts[i][0], y0=pts[i][1], x1=pts[i+1][0], y1=pts[i+1][1];
+      if (age>=x0 && age<=x1) return y0+(y1-y0)*(age-x0)/(x1-x0);
+    }
+    var lx=pts[pts.length-1][0], ly=pts[pts.length-1][1];
+    return ly+(age-lx)*per;
+  }
+  var species = "dog";
+  var tabs = document.querySelectorAll(".tab");
+  var sizeRow = document.getElementById("sizeRow");
+  var sizeSel = document.getElementById("sizeSel");
+  var ageInput = document.getElementById("ageInput");
+  var result = document.getElementById("calcResult");
+  function update(){
+    var age = parseFloat(ageInput.value);
+    if (!(age>=0)) { result.textContent="年齢を入力してください"; return; }
+    var key = species === "cat" ? "cat" : sizeSel.value;
+    var human = conv(age, key);
+    result.innerHTML = (species==="cat"?"猫":"犬")+" "+age+"歳は、人間だと約<strong>"+Math.round(human)+"歳</strong>相当です";
+  }
+  tabs.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      tabs.forEach(function(b){b.classList.remove("active");});
+      btn.classList.add("active");
+      species = btn.getAttribute("data-species");
+      sizeRow.style.display = species === "dog" ? "" : "none";
+      update();
+    });
+  });
+  sizeSel.addEventListener("change", update);
+  ageInput.addEventListener("input", update);
+  update();
+})();
+</script>
+</body>
+</html>
