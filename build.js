@@ -7,7 +7,7 @@ const { convDog, convCat, dogLogFormula, yearTable, ANCHORS } = require("./lib/p
 const { GOODS } = require("./lib/affiliates");
 
 const BASE = "https://claudetarouggl-coder.github.io/pet-nenrei/";
-const GA_ID = ""; // 空なら gtag は出力しない。後で取得したら値を入れて再ビルドする
+const GA_ID = "G-RNXDBKYEWQ";
 const OUT = path.join(__dirname, "docs");
 
 const jstNow = new Date(Date.now() + 540 * 60000);
